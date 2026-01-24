@@ -1,0 +1,49 @@
+# --- Cursor & IDEs ---
+.vscode/
+.idea/
+.fleet/
+.nova/
+.zed/
+.cursorrules
+
+# --- Core Laravel ---
+/vendor/
+/node_modules/
+/public/build/
+/public/hot/
+/public/storage
+/storage/*.key
+/storage/pail/
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+!storage/framework/.gitignore
+!storage/logs/.gitignore
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+auth.json
+Homestead.json
+Homestead.yaml
+
+# --- Testing (Pest & PHPUnit) ---
+.phpunit.result.cache
+.phpunit.cache/
+.pest_tracker.php
+/tests/Datasets/.pest_snapshots/
+.php_cs.cache
+.php-cs-fixer.cache
+
+# --- Database (PostgreSQL & Docker) ---
+/.docker/
+/docker-compose.override.yml
+*.sql
+*.dump
+*.sqlite
+
+# --- Operating System ---
+.DS_Store
+Thumbs.db
