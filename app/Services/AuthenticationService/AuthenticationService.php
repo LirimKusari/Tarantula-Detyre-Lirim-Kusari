@@ -43,10 +43,7 @@ class AuthenticationService implements AuthenticationServiceInterface{
             throw new AuthenticationException("Failed to create user, error: " . $e->getMessage());
         }
 
-        return new AuthResponseData(
-            user: $user,
-            token: $tokenString,
-        );
+        return new AuthResponseData(user: $user, token: $tokenString,);
     }
 
     public function login(LoginData $data): AuthResponseData{
@@ -67,10 +64,7 @@ class AuthenticationService implements AuthenticationServiceInterface{
             throw new AuthenticationException("failed to generate auth token");
         }
 
-        return new AuthResponseData(
-            user: $user,
-            token: $tokenString,
-        );
+        return new AuthResponseData(user: $user, token: $tokenString,);
     }
 
     public function logout(int $userId): void{

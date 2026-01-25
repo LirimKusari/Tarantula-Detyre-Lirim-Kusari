@@ -4,7 +4,6 @@ namespace App\Repositories\UserRepository;
 
 use App\Models\User;
 use App\Repositories\BaseRepository\BaseRepository;
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 /**
@@ -30,7 +29,6 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface{
         }
 
         $tokenModel = $user->createToken('auth-token');
-
 
         $tokenModel->accessToken->claims = $claims;
         $tokenModel->accessToken->save();

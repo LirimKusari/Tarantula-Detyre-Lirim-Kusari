@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Responses\ResponseBuilder;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,34 +17,33 @@ class ExtractTokenClaims{
      * @return Response
      */
     public function handle(Request $request, Closure $next): Response{
+
+        $response = new ResponseBuilder();
+
         $user = $request->user();
 
         if(!$user){
-            return response()->json([
-                'message' => 'Unauthenticated.',
-            ], 401);
+            return $response->status(401, true, 'Unauthenticated.')
+                            ->build();
         }
 
         $token = $user->currentAccessToken();
 
         if(!$token){
-            return response()->json([
-                'message' => 'Unauthorized. Token required.',
-            ], 401);
+            return $response->status(401, true, 'Unauthorized. Token required.')
+                            ->build();
         }
 
         $claims = $token->claims ?? null;
 
         if(!is_array($claims) || empty($claims)){
-            return response()->json([
-                'message' => 'Unauthorized. Token claims missing.',
-            ], 401);
+            return $response->status(401, true, 'Unauthorized. Token claims missing.')
+                            ->build();
         }
 
         if(!isset($claims['userId']) || !isset($claims['role'])){
-            return response()->json([
-                'message' => 'Unauthorized. Token missing required claims (userId, role).',
-            ], 401);
+            return $response->status(401, true, 'Unauthorized. Token missing required claims (userId, role).')
+                            ->build();
         }
 
         $request->merge([

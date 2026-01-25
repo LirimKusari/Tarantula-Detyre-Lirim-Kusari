@@ -10,7 +10,7 @@ use App\Repositories\BaseRepository\BaseRepository;
  */
 class MaintenanceActivityRepository extends BaseRepository implements MaintenanceActivityRepositoryInterface{
     /**
-     * @param MaintenanceActivity $model
+     * @param   MaintenanceActivity   $model
      */
     public function __construct(MaintenanceActivity $model){
         parent::__construct($model);

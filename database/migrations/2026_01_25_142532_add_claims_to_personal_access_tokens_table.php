@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration{
     public function up(): void{
         Schema::table('personal_access_tokens', function(Blueprint $table){
-            $table->json("claims");
+            $table->json("claims")->default(json_encode([]));
         });
     }
 
     public function down(): void{
         Schema::table('personal_access_tokens', function(Blueprint $table){
-            $table->dropColumn("claims")->default(json_encode([]));
+            $table->dropColumn("claims");
         });
     }
 };

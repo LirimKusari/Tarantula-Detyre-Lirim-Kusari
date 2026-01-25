@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticationController;
+use App\Http\Controllers\MaintenanceRequest\MaintenanceRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::controller(AuthenticationController::class)
@@ -16,5 +17,12 @@ Route::middleware(['auth:sanctum', 'extract.token.claims'])
         Route::post('/logout', "logout");
     });
 
-
-
+Route::middleware(['auth:sanctum', 'extract.token.claims'])
+     ->controller(MaintenanceRequestController::class)
+     ->prefix("maintenance-requests")->group(function(){
+        Route::get('/', 'index');
+        Route::post('/', 'store');
+        Route::get('/{maintenanceRequest}', 'show');
+        Route::patch('/{maintenanceRequest}/assign', 'assign');
+        Route::patch('/{maintenanceRequest}/status', 'updateStatus');
+    });

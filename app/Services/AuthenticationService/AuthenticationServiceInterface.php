@@ -11,7 +11,8 @@ interface AuthenticationServiceInterface{
     /**
      * Register a new user.
      *
-     * @param RegisterData $data
+     * @param   RegisterData   $data
+     *
      * @return AuthResponseData
      */
     public function register(RegisterData $data): AuthResponseData;
@@ -19,7 +20,8 @@ interface AuthenticationServiceInterface{
     /**
      * Login a user.
      *
-     * @param LoginData $data
+     * @param   LoginData   $data
+     *
      * @return AuthResponseData
      */
     public function login(LoginData $data): AuthResponseData;
@@ -27,7 +29,8 @@ interface AuthenticationServiceInterface{
     /**
      * Logout a user.
      *
-     * @param int $userId
+     * @param   int   $userId
+     *
      * @return void
      */
     public function logout(int $userId): void;
@@ -35,7 +38,8 @@ interface AuthenticationServiceInterface{
     /**
      * Get a user by ID.
      *
-     * @param int $userId
+     * @param   int   $userId
+     *
      * @return User|null
      */
     public function getUser(int $userId): ?User;

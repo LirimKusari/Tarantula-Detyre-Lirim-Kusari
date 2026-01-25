@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class MaintenanceActivity extends Model{
     use HasFactory;
 
-    public $timestamps = false;
-    protected $fillable = [
+    public    $timestamps = false;
+    protected $fillable   = [
         'maintenance_request_id',
         'action',
         'metadata',

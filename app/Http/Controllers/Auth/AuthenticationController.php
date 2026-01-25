@@ -22,9 +22,8 @@ class AuthenticationController extends Controller{
             $result = $this->authenticationService->register($data);
 
             return $this->response->status(201, false, 'User registered successfully')
-                ->data($result)->build();
+                                  ->data($result)->build();
         } catch(Throwable $e){
-
             return $this->response->fromException($e)->build();
         }
     }
@@ -34,9 +33,8 @@ class AuthenticationController extends Controller{
             $result = $this->authenticationService->login($data);
 
             return $this->response->status(200, false, 'Login successful')
-                ->data($result)->build();
+                                  ->data($result)->build();
         } catch(Throwable $e){
-
             return $this->response->fromException($e)->build();
         }
     }
@@ -48,9 +46,8 @@ class AuthenticationController extends Controller{
             $this->authenticationService->logout($userId);
 
             return $this->response->status(200, false, 'Logged out successfully')
-            ->build();
+                                  ->build();
         } catch(Throwable $e){
-
             return $this->response->fromException($e)->build();
         }
     }
@@ -59,17 +56,16 @@ class AuthenticationController extends Controller{
         $userId = $request->get("userId");
 
         try{
-            $user   = $this->authenticationService->getUser($userId);
+            $user = $this->authenticationService->getUser($userId);
 
             if(!$user){
                 return $this->response->status(404, true, 'User not found')
-                ->build();
+                                      ->build();
             }
 
             return $this->response->status(200, false, 'User retrieved successfully')
-                ->data($user)->build();
+                                  ->data($user)->build();
         } catch(Throwable $e){
-            
             return $this->response->fromException($e)->build();
         }
     }

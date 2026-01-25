@@ -15,7 +15,7 @@ abstract class BaseRepository implements BaseRepositoryInterface{
     protected Model $model;
 
     /**
-     * @param TModel $model
+     * @param   TModel   $model
      */
     public function __construct(Model $model){
         $this->model = $model;

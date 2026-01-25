@@ -13,7 +13,8 @@ interface BaseRepositoryInterface{
     /**
      * Find a model by its primary key.
      *
-     * @param int $id
+     * @param   int   $id
+     *
      * @return TModel|null
      */
     public function find(int $id): ?Model;
@@ -21,7 +22,8 @@ interface BaseRepositoryInterface{
     /**
      * Find a model by its primary key or throw an exception.
      *
-     * @param int $id
+     * @param   int   $id
+     *
      * @return TModel
      */
     public function findOrFail(int $id): Model;
@@ -36,7 +38,8 @@ interface BaseRepositoryInterface{
     /**
      * Create a new model.
      *
-     * @param array<string, mixed> $attributes
+     * @param   array<string, mixed>   $attributes
+     *
      * @return TModel
      */
     public function create(array $attributes): Model;
@@ -44,8 +47,9 @@ interface BaseRepositoryInterface{
     /**
      * Update an existing model.
      *
-     * @param TModel $model
-     * @param array<string, mixed> $attributes
+     * @param   TModel                 $model
+     * @param   array<string, mixed>   $attributes
+     *
      * @return TModel
      */
     public function update(Model $model, array $attributes): Model;
@@ -53,7 +57,8 @@ interface BaseRepositoryInterface{
     /**
      * Delete a model.
      *
-     * @param TModel $model
+     * @param   TModel   $model
+     *
      * @return bool
      */
     public function delete(Model $model): bool;
@@ -61,7 +66,8 @@ interface BaseRepositoryInterface{
     /**
      * Paginate the models.
      *
-     * @param int $perPage
+     * @param   int   $perPage
+     *
      * @return LengthAwarePaginator<TModel>
      */
     public function paginate(int $perPage = 15): LengthAwarePaginator;
@@ -69,8 +75,9 @@ interface BaseRepositoryInterface{
     /**
      * Find a model by a specific column value.
      *
-     * @param string $column
-     * @param mixed $value
+     * @param   string   $column
+     * @param   mixed    $value
+     *
      * @return TModel|null
      */
     public function findBy(string $column, mixed $value): ?Model;
@@ -78,8 +85,9 @@ interface BaseRepositoryInterface{
     /**
      * Find all models by a specific column value.
      *
-     * @param string $column
-     * @param mixed $value
+     * @param   string   $column
+     * @param   mixed    $value
+     *
      * @return Collection<int, TModel>
      */
     public function findAllBy(string $column, mixed $value): Collection;
