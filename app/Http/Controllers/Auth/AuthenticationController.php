@@ -5,61 +5,72 @@ namespace App\Http\Controllers\Auth;
 use App\Data\Auth\LoginData;
 use App\Data\Auth\RegisterData;
 use App\Http\Controllers\Controller;
+use App\Http\Responses\ResponseBuilder;
 use App\Services\AuthenticationService\AuthenticationServiceInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class AuthenticationController extends Controller{
     public function __construct(
-        private readonly AuthenticationServiceInterface $authenticationService
+        private readonly AuthenticationServiceInterface $authenticationService,
+        private readonly ResponseBuilder $response
     ){}
 
     public function register(RegisterData $data): JsonResponse{
         try{
             $result = $this->authenticationService->register($data);
-        } catch(\Exception $e){
-        }
 
-        return response()->json([
-            'user'  => $result['user'],
-            'token' => $result['token'],
-        ], 201);
+            return $this->response->status(201, false, 'User registered successfully')
+                ->data($result)->build();
+        } catch(Throwable $e){
+
+            return $this->response->fromException($e)->build();
+        }
     }
 
     public function login(LoginData $data): JsonResponse{
         try{
             $result = $this->authenticationService->login($data);
-        } catch(\Exception $e){
-        }
 
-        return response()->json([
-            'user'  => $result['user'],
-            'token' => $result['token'],
-        ]);
+            return $this->response->status(200, false, 'Login successful')
+                ->data($result)->build();
+        } catch(Throwable $e){
+
+            return $this->response->fromException($e)->build();
+        }
     }
 
     public function logout(Request $request): JsonResponse{
-        try{
-            $this->authenticationService->logout($request->user());
-        } catch(\Exception $e){
-        }
+        $userId = $request->get("userId");
 
-        return response()->json([
-            'message' => 'Logged out successfully',
-        ]);
+        try{
+            $this->authenticationService->logout($userId);
+
+            return $this->response->status(200, false, 'Logged out successfully')
+            ->build();
+        } catch(Throwable $e){
+
+            return $this->response->fromException($e)->build();
+        }
     }
 
     public function user(Request $request): JsonResponse{
         $userId = $request->get("userId");
 
         try{
-            $this->authenticationService->getUser($userId);
-        } catch(\Exception $e){
-        }
+            $user   = $this->authenticationService->getUser($userId);
 
-        return response()->json([
-            'user' => $user,
-        ]);
+            if(!$user){
+                return $this->response->status(404, true, 'User not found')
+                ->build();
+            }
+
+            return $this->response->status(200, false, 'User retrieved successfully')
+                ->data($user)->build();
+        } catch(Throwable $e){
+            
+            return $this->response->fromException($e)->build();
+        }
     }
 }
