@@ -1,3 +1,68 @@
+# University Management System API
+
+A Laravel-based API for university course management, assignments, submissions, grading, and notifications.
+
+## Features
+
+- **Authentication**: Registration, login, email verification, password reset
+- **Roles**: Student, Professor, Teaching Assistant (TA), Admin
+- **Courses**: CRUD, enrollment/drop with deadlines
+- **Assignments**: Create with deadlines and rubrics, submit with status tracking
+- **Grading**: Single and bulk grading, gradebook with CSV export
+- **Notifications**: Types (announcement, assignment reminder, grade feedback, deadline), preferences
+- **Dashboard**: Student progress (grades, deadlines, completion rate), Professor course overview
+- **Admin**: User management, bulk enrollment, analytics
+
+## Setup
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --force
+php artisan db:seed --force
+php artisan serve
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description | Role |
+|--------|----------|-------------|------|
+| POST | /api/auth/register | Register | Public |
+| POST | /api/auth/login | Login | Public |
+| POST | /api/auth/forgot-password | Request password reset | Public |
+| POST | /api/auth/reset-password | Reset password | Public |
+| GET | /api/auth/email/verify | Verify email | Public |
+| GET | /api/auth/user | Get current user | Auth |
+| POST | /api/auth/logout | Logout | Auth |
+| GET | /api/dashboard/student | Student dashboard | Student |
+| GET | /api/dashboard/professor | Professor dashboard | Professor/TA/Admin |
+| GET | /api/courses | List courses | Auth |
+| POST | /api/courses | Create course | Professor/Admin |
+| POST | /api/courses/{id}/enroll | Enroll | Student |
+| POST | /api/courses/{id}/drop | Drop course | Student |
+| GET | /api/assignments | List assignments | Auth |
+| POST | /api/assignments | Create assignment | Professor/Admin |
+| GET | /api/assignments/{id}/submissions | List submissions | Professor/TA/Admin |
+| PATCH | /api/assignments/submissions/{id}/grade | Grade submission | Professor/TA/Admin |
+| POST | /api/assignments/bulk-grade | Bulk grade | Professor/TA/Admin |
+| GET | /api/submissions | My submissions | Student |
+| POST | /api/submissions | Submit assignment | Student |
+| GET | /api/gradebook | Gradebook | Professor/TA/Admin |
+| GET | /api/gradebook/export | Export CSV | Professor/TA/Admin |
+| GET | /api/notifications | List notifications | Auth |
+| POST | /api/notifications | Send notification | Professor/Admin |
+| GET | /api/admin/users | List users | Admin |
+| GET | /api/admin/analytics | System analytics | Admin |
+
+## Seeded Users
+
+- **Admin**: admin@example.com / password
+- **Professor**: professor@example.com / password
+- **Student**: student@example.com / password
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

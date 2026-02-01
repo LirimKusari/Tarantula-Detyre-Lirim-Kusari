@@ -2,8 +2,6 @@
 
 namespace App\Providers;
 
-use App\Listeners\DispatchMaintenanceNotification;
-use App\Listeners\LogMaintenanceActivity;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider{
@@ -18,10 +16,7 @@ class EventServiceProvider extends ServiceProvider{
      *
      * @var array<int, class-string>
      */
-    protected $subscribe = [
-        LogMaintenanceActivity::class,
-        DispatchMaintenanceNotification::class,
-    ];
+    protected $subscribe = [];
 
     public function boot(): void{
         //
